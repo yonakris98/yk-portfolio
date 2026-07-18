@@ -1,0 +1,28 @@
+{
+  "name": "yk-enterprise-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Premium portfolio for a Technical Account Manager / Technical Consultant in Enterprise Cybersecurity.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "lint": "echo \"Add linting as needed\""
+  },
+  "dependencies": {
+    "framer-motion": "^10.12.0",
+    "gsap": "^3.12.0",
+    "lucide-react": "^0.291.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-icons": "^4.11.0",
+    "react-scroll": "^1.8.9",
+    "classnames": "^2.3.2"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.21",
+    "tailwindcss": "^3.5.2",
+    "vite": "^5.1.0"
+  }
+}
