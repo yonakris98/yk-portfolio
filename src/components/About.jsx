@@ -13,11 +13,10 @@ export default function About() {
       <div className="md:col-span-2">
         <div className="space-y-4">
           {about.timeline.map((t, i) => (
-            <motion.div key={t.title} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }} className="glass p-4 rounded-lg flex items-start gap-4">
-              <div className="w-24 text-sm text-muted">{t.year}</div>
-              <div>
+            <motion.div key={t.title} initial={{ opacity: 0, y: 10 }} whileInView={{ opacity: 1, y: 0 }} transition={{ delay: i * 0.07 }} className="glass p-4 rounded-lg flex items-center gap-4">
+              <div className="w-24 shrink-0 text-sm text-muted">{t.year}</div>
+              <div className="min-w-0 flex-1">
                 <div className="font-semibold">{t.title}</div>
-                <div className="text-muted text-sm mt-1">{t.desc}</div>
               </div>
             </motion.div>
           ))}

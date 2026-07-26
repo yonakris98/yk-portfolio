@@ -1,4 +1,4 @@
-# YK — Enterprise Cybersecurity Portfolio
+# Yonatan Kristanto — Enterprise Cybersecurity Portfolio
 
 Premium portfolio template built with React + Vite + Tailwind CSS.
 
