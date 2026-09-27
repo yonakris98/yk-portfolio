@@ -1,61 +1,88 @@
 import React, { useState, useEffect } from 'react'
-import { Link as ScrollLink } from 'react-scroll'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, Download } from 'lucide-react'
+import { contact } from '../utils/data'
+
+const links = [
+  { id: 'about', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'solutions', label: 'Solutions' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'certifications', label: 'Certifications' },
+  { id: 'contact', label: 'Contact' }
+]
 
 export default function Navbar() {
   const [scrolled, setScrolled] = useState(false)
   const [open, setOpen] = useState(false)
+  const [active, setActive] = useState('')
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24)
-    window.addEventListener('scroll', onScroll)
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
-  const links = ['home','about','experience','solutions','case-studies','skills','certifications','contact']
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.isIntersecting && setActive(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' }
+    )
+    links.forEach(({ id }) => {
+      const el = document.getElementById(id)
+      if (el) observer.observe(el)
+    })
+    return () => observer.disconnect()
+  }, [])
 
   return (
-    <header className={`fixed w-full z-40 transition-all ${scrolled ? 'backdrop-blur-md bg-[rgba(2,6,23,0.36)] border-b border-white/3' : 'bg-transparent'}`}>
-      <nav className="container mx-auto px-6 py-4 flex items-center justify-between">
-        <div className="flex items-center gap-4">
-          <div aria-hidden className="text-xl font-extrabold bg-clip-text text-transparent" style={{background: 'linear-gradient(90deg,#3B82F6,#38BDF8)'}}>YK</div>
-          <span className="text-sm text-muted">Technical Account Manager</span>
-        </div>
+    <header
+      className={`fixed inset-x-0 top-0 z-40 transition-colors ${
+        scrolled || open ? 'border-b border-line bg-canvas/90 backdrop-blur' : 'bg-transparent'
+      }`}
+    >
+      <nav className="container-page flex h-16 items-center justify-between">
+        <a href="#top" className="flex items-center gap-3" aria-label="Yonatan Kristanto — back to top">
+          <span className="grid h-8 w-8 place-items-center rounded-md bg-navy-700 text-xs font-bold tracking-wide text-white">YK</span>
+          <span className="hidden text-sm font-semibold text-ink sm:inline">Yonatan Kristanto</span>
+        </a>
 
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden items-center gap-7 lg:flex">
           {links.map((l) => (
-            <ScrollLink
-              key={l}
-              to={l}
-              smooth
-              offset={-80}
-              duration={500}
-              className="text-sm text-muted hover:text-text cursor-pointer capitalize"
-              role="link"
-              tabIndex={0}
+            <a
+              key={l.id}
+              href={`#${l.id}`}
+              className={`text-sm transition-colors hover:text-ink ${active === l.id ? 'font-medium text-ink' : 'text-muted'}`}
             >
-              {l.replace('-', ' ')}
-            </ScrollLink>
+              {l.label}
+            </a>
           ))}
-          <a href="/resume.pdf" className="btn btn-primary ml-4" target="_blank" rel="noreferrer">Resume</a>
+          <a href={contact.resume} className="btn-primary" download>
+            <Download size={15} /> Download CV
+          </a>
         </div>
 
-        <div className="md:hidden">
-          <button aria-label="toggle menu" onClick={() => setOpen(!open)} className="p-2 rounded-md glass">
-            {open ? <X size={18} /> : <Menu size={18} />}
-          </button>
-        </div>
+        <button
+          aria-label={open ? 'Close menu' : 'Open menu'}
+          aria-expanded={open}
+          onClick={() => setOpen(!open)}
+          className="rounded-md border border-line bg-surface p-2 text-ink lg:hidden"
+        >
+          {open ? <X size={18} /> : <Menu size={18} />}
+        </button>
       </nav>
 
       {open && (
-        <div className="md:hidden container mx-auto px-6 pb-6">
-          <div className="glass p-4 rounded-lg flex flex-col gap-3">
+        <div className="container-page pb-5 lg:hidden">
+          <div className="flex flex-col gap-1 border-t border-line pt-3">
             {links.map((l) => (
-              <ScrollLink key={l} to={l} smooth offset={-80} duration={500} onClick={() => setOpen(false)} className="text-sm text-muted hover:text-text cursor-pointer capitalize">
-                {l.replace('-', ' ')}
-              </ScrollLink>
+              <a key={l.id} href={`#${l.id}`} onClick={() => setOpen(false)} className="rounded-md px-2 py-2 text-sm text-body hover:bg-surface">
+                {l.label}
+              </a>
             ))}
-            <a href="/resume.pdf" className="btn btn-primary mt-2">Resume</a>
+            <a href={contact.resume} className="btn-primary mt-2" download>
+              <Download size={15} /> Download CV
+            </a>
           </div>
         </div>
       )}

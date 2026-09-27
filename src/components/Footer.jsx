@@ -1,11 +1,16 @@
 import React from 'react'
+import { profile } from '../utils/data'
 
 export default function Footer() {
   return (
-    <footer className="container mx-auto px-6 py-8 text-muted">
-      <div className="flex flex-col md:flex-row md:justify-between items-center gap-4">
-        <div>© {new Date().getFullYear()} Yonatan Kristanto — Technical Account Manager</div>
-        <div className="text-sm">Built with care • Accessibility & Performance focused</div>
+    <footer className="border-t border-line">
+      <div className="container-page flex flex-col gap-2 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          © {new Date().getFullYear()} {profile.name}
+        </p>
+        <p>
+          {profile.role} · {profile.location}
+        </p>
       </div>
     </footer>
   )

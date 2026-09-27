@@ -4,28 +4,26 @@ module.exports = {
   theme: {
     extend: {
       colors: {
-        background: '#020617',
-        primary: '#3B82F6',
-        secondary: '#38BDF8',
-        accent: '#60A5FA',
-        text: '#F8FAFC',
-        muted: '#94A3B8'
-      },
-      boxShadow: {
-        'soft-glow': '0 10px 30px rgba(59,130,246,0.12), 0 2px 6px rgba(56,189,248,0.06)'
-      },
-      blur: {
-        xs: '4px'
-      },
-      keyframes: {
-        float: {
-          '0%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-8px)' },
-          '100%': { transform: 'translateY(0px)' }
+        canvas: '#F7F7F5',
+        surface: '#FFFFFF',
+        ink: '#0B1324',
+        body: '#3B4556',
+        muted: '#6B7280',
+        line: '#E4E6EA',
+        navy: {
+          50: '#EEF2F9',
+          100: '#DCE4F2',
+          600: '#2B4C8C',
+          700: '#1F3864',
+          900: '#0F1D36'
         }
       },
-      animation: {
-        float: 'float 6s ease-in-out infinite'
+      fontFamily: {
+        sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Arial', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace']
+      },
+      maxWidth: {
+        page: '72rem'
       }
     }
   },

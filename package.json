@@ -10,14 +10,10 @@
     "lint": "echo \"Add linting as needed\""
   },
   "dependencies": {
-    "classnames": "^2.3.2",
     "framer-motion": "^10.12.0",
-    "gsap": "^3.12.0",
     "lucide-react": "^0.291.0",
     "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-icons": "^4.11.0",
-    "react-scroll": "^1.8.9"
+    "react-dom": "^18.2.0"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^4.7.0",

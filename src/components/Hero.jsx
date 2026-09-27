@@ -1,32 +1,71 @@
 import React from 'react'
-import { hero } from '../utils/data'
 import { motion } from 'framer-motion'
+import { ArrowRight, Download, Linkedin, MapPin } from 'lucide-react'
+import { profile, metrics, contact } from '../utils/data'
 
 export default function Hero() {
   return (
-    <section id="home" className="min-h-screen flex items-center container mx-auto px-6">
-      <div className="w-full max-w-3xl">
-          <motion.h1 initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-4xl md:text-5xl font-extrabold leading-tight max-w-2xl">
-            {hero.headline}
-          </motion.h1>
-          <motion.p initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.12 }} className="text-muted mt-6 max-w-xl">
-            {hero.sub}
-          </motion.p>
-          <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.22 }} className="mt-8 flex gap-4">
-            <a href="/resume.pdf" className="btn btn-primary" aria-label="Download resume">Download Resume</a>
-            <a href="#contact" className="btn btn-ghost" aria-label="Contact me">Contact Me</a>
-          </motion.div>
+    <section id="top" className="relative overflow-hidden pt-32 pb-20 sm:pt-40 sm:pb-24">
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-60"
+        style={{
+          backgroundImage:
+            'linear-gradient(#E4E6EA 1px, transparent 1px), linear-gradient(90deg, #E4E6EA 1px, transparent 1px)',
+          backgroundSize: '48px 48px',
+          maskImage: 'radial-gradient(ellipse 70% 60% at 70% 20%, black, transparent)',
+          WebkitMaskImage: 'radial-gradient(ellipse 70% 60% at 70% 20%, black, transparent)'
+        }}
+      />
 
-          <div className="mt-8 grid grid-cols-2 gap-4">
-            <div className="glass p-4 rounded-xl">
-              <div className="text-sm text-muted">Primary focus</div>
-              <div className="font-semibold mt-2">Enterprise Cybersecurity Consulting</div>
-            </div>
-            <div className="glass p-4 rounded-xl">
-              <div className="text-sm text-muted">Specialties</div>
-              <div className="font-semibold mt-2">Mobile Security • EPP/EDR/XDR • Architecture</div>
-            </div>
+      <div className="container-page">
+        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }} className="max-w-3xl">
+          <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
+            <span>{profile.role}</span>
+            <span aria-hidden className="hidden text-line sm:inline">|</span>
+            <span>{profile.focus}</span>
+          </p>
+
+          <h1 className="mt-5 text-4xl font-semibold leading-[1.1] sm:text-6xl">{profile.name}</h1>
+
+          <p className="mt-6 text-xl leading-snug text-ink sm:text-2xl">{profile.headline}</p>
+
+          <p className="mt-5 max-w-2xl text-base leading-relaxed">
+            6+ years across enterprise cybersecurity and software engineering — leading pre-sales, solution architecture, and
+            Proof of Concept delivery for banking, financial services, and government customers.
+          </p>
+
+          <p className="mt-5 flex items-center gap-1.5 text-sm text-muted">
+            <MapPin size={15} /> {profile.location}
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href="#contact" className="btn-primary">
+              Get in touch <ArrowRight size={15} />
+            </a>
+            <a href={contact.resume} className="btn-secondary" download>
+              <Download size={15} /> Download CV
+            </a>
+            <a href={contact.linkedin} target="_blank" rel="noreferrer" className="btn-secondary">
+              <Linkedin size={15} /> LinkedIn
+            </a>
           </div>
+        </motion.div>
+
+        <motion.dl
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.15 }}
+          className="mt-16 grid grid-cols-2 overflow-hidden rounded-xl border border-line bg-line gap-px lg:grid-cols-4"
+        >
+          {metrics.map((m) => (
+            <div key={m.label} className="bg-surface p-5 sm:p-6">
+              <dt className="sr-only">{m.label}</dt>
+              <dd className="text-3xl font-semibold tracking-tight text-navy-700 sm:text-4xl">{m.value}</dd>
+              <dd className="mt-1.5 text-sm leading-snug text-muted">{m.label}</dd>
+            </div>
+          ))}
+        </motion.dl>
       </div>
     </section>
   )
